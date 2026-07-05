@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — AI Assistant Chatbot</title>
+    <meta name="description" content="Admin panel for managing FAQs, viewing chat history, and training the AI chatbot.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body class="admin-body">
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-card">
+            <div style="font-size: 48px; margin-bottom: 16px;">🔐</div>
+            <h2>Admin Login</h2>
+            <p>Sign in to manage the chatbot</p>
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="admin@chatbot.com" required value="admin@chatbot.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required value="admin123">
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <div class="login-error" id="loginError"></div>
+             <p style="margin-top: 20px; font-size: 12px; color: var(--text-muted);">
+                 Default: admin@chatbot.com / admin123
+             </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container" id="adminDashboard" style="display: none;">
+
+        <!-- Header -->
+        <header class="admin-header">
+            <h1>⚙️ Admin Panel</h1>
+            <nav class="admin-nav">
+                <a href="index.html" class="admin-nav-btn">💬 Chat</a>
+                <button class="admin-nav-btn active" onclick="showSection('faqs')">📚 FAQs</button>
+                <button class="admin-nav-btn" onclick="showSection('history')">📋 History</button>
+                <button class="admin-nav-btn" onclick="handleLogout()">🚪 Logout</button>
+            </nav>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value" id="statFaqs">0</div>
+                <div class="stat-label">Total FAQs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📂</div>
+                <div class="stat-value" id="statCategories">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-value" id="statChats">0</div>
+                <div class="stat-label">Total Chats</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="statUsers">0</div>
+                <div class="stat-label">Unique Users</div>
+            </div>
+        </div>
+
+        <!-- FAQ Management Section -->
+        <div id="faqSection">
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <h2>📚 FAQ Management</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-success" onclick="retrainBot()">🧠 Train Bot</button>
+                        <button class="btn btn-primary" onclick="openAddModal()">➕ Add FAQ</button>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="admin-nav-btn active" onclick="filterCategory('all', this)">All</button>
+                    <button class="admin-nav-btn" onclick="filterCategory('Programming', this)">💻 Programming</button>
+                    <button class="admin-nav-btn" onclick="filterCategory('Career', this)">🎯 Career</button>
+                    <button class="admin-nav-btn" onclick="filterCategory('College', this)">🏫 College</button>
+                    <button class="admin-nav-btn" onclick="filterCategory('General', this)">📌 General</button>
+                </div>
+
+                <!-- FAQ Table -->
+                <div style="overflow-x: auto;">
+                    <table class="data-table" id="faqTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Question</th>
+                                <th>Answer</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faqTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat History Section -->
+        <div id="historySection" style="display: none;">
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <h2>📋 Chat History</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="exportAllHistory()">📥 Export</button>
+                        <button class="btn btn-danger" onclick="clearAllHistory()">🗑️ Clear All</button>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Message</th>
+                                <th>Response</th>
+                                <th>Intent</th>
+                                <th>Sentiment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit FAQ Modal -->
+    <div class="modal-overlay" id="faqModal">
+        <div class="modal">
+            <h3 id="modalTitle">Add New FAQ</h3>
+            <form id="faqForm" onsubmit="return handleFaqSubmit(event)">
+                <input type="hidden" id="faqId">
+                <div class="form-group">
+                    <label for="faqQuestion">Question</label>
+                    <input type="text" id="faqQuestion" placeholder="e.g., What is Java?" required>
+                </div>
+                <div class="form-group">
+                    <label for="faqAnswer">Answer</label>
+                    <textarea id="faqAnswer" placeholder="Enter the answer..." required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="faqCategory">Category</label>
+                    <select id="faqCategory" required>
+                        <option value="Programming">💻 Programming</option>
+                        <option value="Career">🎯 Career</option>
+                        <option value="College">🏫 College</option>
+                        <option value="General">📌 General</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save FAQ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

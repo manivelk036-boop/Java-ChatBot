@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Chatbot</title>
+    <meta name="description" content="AI-powered chatbot with NLP, FAQ training, and intelligent responses for programming, career, and college queries.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="chat-header" id="chatHeader">
+            <div class="header-left">
+                <div class="bot-avatar-header">🤖</div>
+                <div class="header-info">
+                    <h1>AI Assistant</h1>
+                    <div class="header-status">
+                        <span class="status-dot"></span>
+                        <span>Online • Ready to help</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" id="searchBtn" aria-label="Search">
+                    🔍
+                    <span class="tooltip">Search History</span>
+                </button>
+                <button class="header-btn" id="ttsToggle" aria-label="Text to Speech">
+                    🔊
+                    <span class="tooltip">Voice Output</span>
+                </button>
+                <button class="header-btn" id="themeToggle" aria-label="Toggle Theme">
+                    🌙
+                    <span class="tooltip">Dark/Light Mode</span>
+                </button>
+                <button class="header-btn" id="exportBtn" aria-label="Export Chat">
+                    📥
+                    <span class="tooltip">Export Chat</span>
+                </button>
+                <a href="admin.html" class="header-btn" aria-label="Admin Panel">
+                    ⚙️
+                    <span class="tooltip">Admin Panel</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <div class="chat-area" id="chatArea">
+
+            <!-- Welcome Message -->
+            <div class="welcome-message" id="welcomeMessage">
+                <div class="welcome-icon">🤖</div>
+                <h2>Hello! I'm your AI Assistant</h2>
+                <p>I can help you with programming questions, career advice, and college information. Just type your question below!</p>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="sendQuickMessage('What is Java?')">☕ What is Java?</button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('How to prepare for placement?')">🎯 Placement Tips</button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('What is AI?')">🧠 What is AI?</button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('Resume tips')">📄 Resume Tips</button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('Project ideas')">💡 Project Ideas</button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('help')">❓ Help</button>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="message bot">
+                    <div class="message-avatar">🤖</div>
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search chat history..." autocomplete="off">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-wrapper" id="inputWrapper">
+                <!-- Auto-Suggest Dropdown -->
+                <div class="suggest-dropdown" id="suggestDropdown"></div>
+
+                <textarea id="messageInput" rows="1" placeholder="Type your message..." autocomplete="off"></textarea>
+                <div class="input-actions">
+                    <button class="input-btn" id="voiceBtn" aria-label="Voice Input" title="Voice Input">
+                        🎤
+                    </button>
+                    <button id="sendBtn" aria-label="Send Message">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-info">
+            AI Assistant Chatbot • Built with Java, Spring Boot & NLP •
+            <a href="admin.html">Admin Panel</a>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
